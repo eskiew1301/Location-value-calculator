@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Location Value Calculator</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1 class="heading">Location Value Calculator</h1>
+
+      <div class="wrapper">
+        <!-- =========================
+             SUBCITY
+        ========================== -->
+
+        <div class="custom-select" data-select="subcity">
+          <label>Select Subcity</label>
+
+          <div class="select-box">
+            <span class="selected-text"> Select Subcity </span>
+
+            <span class="arrow"></span>
+          </div>
+
+          <div class="select-menu">
+            <div class="search-container">
+              <input
+                type="text"
+                class="select-search"
+                placeholder="Search..."
+              />
+            </div>
+
+            <div class="options"></div>
+          </div>
+
+          <!-- Keep the original select for newLocation.js -->
+          <select name="subcity" id="subcity"></select>
+        </div>
+
+        <!-- =========================
+             WOREDA
+        ========================== -->
+
+        <div class="custom-select" data-select="woreda">
+          <label>Select Woreda</label>
+
+          <div class="select-box">
+            <span class="selected-text"> Select Woreda </span>
+
+            <span class="arrow"></span>
+          </div>
+
+          <div class="select-menu">
+            <div class="search-container">
+              <input
+                type="text"
+                class="select-search"
+                placeholder="Search..."
+              />
+            </div>
+
+            <div class="options"></div>
+          </div>
+
+          <select name="woreda" id="woreda"></select>
+        </div>
+
+        <!-- =========================
+             SPECIAL ROAD
+        ========================== -->
+
+        <div class="custom-select" data-select="special">
+          <label>Special Road</label>
+
+          <div class="select-box">
+            <span class="selected-text"> Select Special Road </span>
+
+            <span class="arrow"></span>
+          </div>
+
+          <div class="select-menu">
+            <div class="search-container">
+              <input
+                type="text"
+                class="select-search"
+                placeholder="Search..."
+              />
+            </div>
+
+            <div class="options"></div>
+          </div>
+
+          <select name="special" id="special"></select>
+        </div>
+
+        <!-- =========================
+             DISTANCE
+        ========================== -->
+
+        <div class="input-group">
+          <label for="distance"> Distance </label>
+
+          <input
+            type="number"
+            name="distance"
+            id="distance"
+            class="distance"
+            placeholder="Distance"
+          />
+        </div>
+
+        <!-- =========================
+             AREA
+        ========================== -->
+
+        <div class="input-group">
+          <label for="area"> Area </label>
+
+          <input
+            type="number"
+            name="area"
+            id="area"
+            class="area"
+            placeholder="Area"
+          />
+        </div>
+
+        <!-- =========================
+             DROP
+        ========================== -->
+
+        <div class="input-group">
+          <label for="drop"> Drop </label>
+
+          <input
+            type="number"
+            name="drop"
+            id="drop"
+            class="drop"
+            placeholder="Drop"
+          />
+        </div>
+
+        <button id="calculate">Calculate</button>
+      </div>
+
+      <!-- =========================
+           RESULT
+      ========================== -->
+
+      <div class="wrapper result">
+        <p>
+          Plot Grade:
+          <span id="grade"></span>
+        </p>
+
+        <p>
+          Total location value:
+          <span id="lValue"></span>
+        </p>
+
+        <p>
+          Value/m<sup>2</sup>
+          <span id="valuePerSquareMeter"></span>
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="newLocation.js"></script>
+  </body>
+</html>
