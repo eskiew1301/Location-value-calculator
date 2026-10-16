@@ -1,0 +1,502 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+
+  font-family: Inter, Arial, Helvetica, sans-serif;
+
+  background: #fafafa;
+
+  color: #444;
+  width: 800px;
+  min-height: 500px;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.container {
+  width: min(1100px, 92%);
+
+  margin: 60px auto;
+}
+
+.heading {
+  text-align: center;
+
+  margin-bottom: 40px;
+
+  font-size: 32px;
+
+  font-weight: 600;
+
+  color: #333;
+}
+
+/* =========================================
+   WRAPPER
+========================================= */
+
+.wrapper {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 30px;
+
+  align-items: start;
+}
+
+/* =========================================
+   CUSTOM SELECT
+========================================= */
+
+.custom-select {
+  position: relative;
+
+  width: 100%;
+
+  min-width: 0;
+}
+
+/* =========================================
+   ORIGINAL SELECT
+========================================= */
+
+/*
+ * IMPORTANT:
+ *
+ * We don't delete the original select.
+ * We only hide it visually.
+ *
+ * newLocation.js can still access it.
+ */
+
+.custom-select > select {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   LABEL
+========================================= */
+
+.custom-select label,
+.input-group label {
+  position: absolute;
+
+  z-index: 5;
+
+  top: -7px;
+  left: 15px;
+
+  padding: 0 5px;
+
+  background: #fafafa;
+
+  color: #777;
+
+  font-size: 11px;
+
+  line-height: 14px;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   SELECT BOX
+========================================= */
+
+.select-box {
+  height: 52px;
+
+  width: 100%;
+
+  background: #fff;
+
+  border: 1.5px solid #c5c5c5;
+
+  border-radius: 15px;
+
+  padding: 0 16px;
+
+  display: flex;
+
+  align-items: center;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Hover */
+
+.select-box:hover {
+  border-color: #999;
+}
+
+/* Open */
+
+.custom-select.open .select-box {
+  border-color: #4d8df7;
+
+  box-shadow: 0 0 0 3px rgba(77, 141, 247, 0.12);
+}
+
+/* Selected */
+
+.custom-select.has-value .select-box {
+  border-color: hsl(17, 87%, 63%);
+}
+
+/* =========================================
+   SELECTED TEXT
+========================================= */
+
+.selected-text {
+  flex: 1;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+
+  font-size: 15px;
+
+  color: #555;
+}
+
+/* =========================================
+   ARROW
+========================================= */
+
+.arrow {
+  width: 9px;
+  height: 9px;
+
+  border-left: 1.8px solid #777;
+  border-top: 1.8px solid #777;
+
+  transform: rotate(225deg);
+
+  margin-left: 10px;
+
+  transition: transform 0.2s ease;
+}
+
+.custom-select.open .arrow {
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   DROPDOWN MENU
+========================================= */
+
+.select-menu {
+  position: absolute;
+
+  z-index: 1000;
+
+  top: 60px;
+
+  left: 0;
+
+  width: 100%;
+
+  background: white;
+
+  border: 1px solid #e1e1e1;
+
+  border-radius: 17px;
+
+  padding: 8px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transform: translateY(-5px);
+
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    visibility 0.15s ease;
+}
+
+.custom-select.open .select-menu {
+  opacity: 1;
+
+  visibility: visible;
+
+  transform: translateY(0);
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.search-container {
+  padding: 4px 4px 8px;
+}
+
+.select-search {
+  width: 100%;
+
+  height: 38px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 9px;
+
+  padding: 0 10px;
+
+  outline: none;
+
+  font-size: 14px;
+
+  background: #fafafa;
+}
+
+.select-search:focus {
+  border-color: #7aa7f8;
+
+  background: white;
+}
+
+/* =========================================
+   OPTIONS AREA
+========================================= */
+
+.options {
+  max-height: 210px;
+
+  overflow-y: auto;
+
+  padding-right: 2px;
+}
+
+/* =========================================
+   OPTION
+========================================= */
+
+.custom-option {
+  min-height: 40px;
+
+  padding: 0 12px;
+
+  border-radius: 8px;
+
+  display: flex;
+
+  align-items: center;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  color: #444;
+
+  transition: background 0.15s ease;
+}
+
+.custom-option:hover {
+  background: #f0f4ff;
+}
+
+.custom-option.selected {
+  background: #eef2ff;
+
+  color: #3c68c4;
+}
+
+/* =========================================
+   CHECK MARK
+========================================= */
+
+.custom-option.selected::after {
+  content: "✓";
+
+  width: 21px;
+  height: 21px;
+
+  margin-left: auto;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #e94f08;
+
+  background: #e8f8f5;
+
+  font-size: 13px;
+
+  font-weight: bold;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.options::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.options::-webkit-scrollbar-thumb {
+  background: #aaa;
+
+  border-radius: 10px;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.input-group {
+  position: relative;
+}
+
+.input-group input {
+  width: 100%;
+
+  height: 52px;
+
+  padding: 0 16px;
+
+  border-radius: 15px;
+
+  border: 1.5px solid #c5c5c5;
+
+  background: white;
+
+  outline: none;
+
+  font-size: 15px;
+
+  color: #444;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input-group input:focus {
+  border-color: #4d8df7;
+
+  box-shadow: 0 0 0 3px rgba(77, 141, 247, 0.12);
+}
+
+.input-group input::placeholder {
+  color: #888;
+}
+
+/* =========================================
+   CALCULATE BUTTON
+========================================= */
+
+#calculate {
+  height: 52px;
+
+  border: none;
+
+  border-radius: 15px;
+
+  background: #2969e8;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+#calculate:hover {
+  background: #1e58ca;
+
+  transform: translateY(-1px);
+}
+
+#calculate:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   RESULT
+========================================= */
+
+.result {
+  margin-top: 35px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  padding: 25px;
+
+  background: white;
+
+  border-radius: 17px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.result p {
+  font-size: 16px;
+
+  color: #555;
+}
+
+.result span {
+  font-weight: 600;
+
+  color: #222;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    width: 90%;
+  }
+}
