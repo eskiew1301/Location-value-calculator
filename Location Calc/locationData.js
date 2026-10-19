@@ -2,7 +2,7 @@ export const subcities = [
   {
     name: "Addis Ketema",
     woredas: [1, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14],
-    startGrades: [3, 4, 4, 4, 4, 4, 3, 4, 5, 6, 6, 6, 6],
+    startGrades: [3, 4, 4, 4, 4, 3, 4, 5, 6, 6, 6, 6],
   },
   {
     name: "Akaki Kality",
