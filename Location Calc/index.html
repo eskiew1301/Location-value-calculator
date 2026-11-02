@@ -112,6 +112,8 @@
             id="distance"
             class="distance"
             placeholder="Distance"
+            min="0"
+            value="0"
           />
         </div>
 
@@ -128,6 +130,8 @@
             id="area"
             class="area"
             placeholder="Area"
+            min="0"
+            value="0"
           />
         </div>
 
@@ -144,11 +148,13 @@
             id="drop"
             class="drop"
             placeholder="Drop"
+            min="0"
+            value="0"
           />
         </div>
 
-        <button id="calculate">Calculate</button>
-      </div>
+        <!-- <button id="calculate">Calculate</button>
+      </div> -->
 
       <!-- =========================
            RESULT
@@ -166,7 +172,7 @@
         </p>
 
         <p>
-          Value/m<sup>2</sup>
+          Value/m<sup>2</sup>: 
           <span id="valuePerSquareMeter"></span>
         </p>
       </div>

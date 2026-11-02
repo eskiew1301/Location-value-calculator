@@ -8,16 +8,20 @@
   padding: 0;
 }
 
+html {
+  width: 100%;
+}
+
 body {
+  width: 100%;
   min-height: 100vh;
 
   font-family: Inter, Arial, Helvetica, sans-serif;
 
   background: #fafafa;
-
   color: #444;
-  width: 800px;
-  min-height: 500px;
+
+  overflow-x: hidden;
 }
 
 /* =========================================
@@ -26,8 +30,8 @@ body {
 
 .container {
   width: min(1100px, 92%);
-
   margin: 60px auto;
+  background: whitesmoke;
 }
 
 .heading {
@@ -35,7 +39,7 @@ body {
 
   margin-bottom: 40px;
 
-  font-size: 32px;
+  font-size: clamp(24px, 4vw, 32px);
 
   font-weight: 600;
 
@@ -49,7 +53,7 @@ body {
 .wrapper {
   display: grid;
 
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 30px;
 
@@ -71,15 +75,6 @@ body {
 /* =========================================
    ORIGINAL SELECT
 ========================================= */
-
-/*
- * IMPORTANT:
- *
- * We don't delete the original select.
- * We only hide it visually.
- *
- * newLocation.js can still access it.
- */
 
 .custom-select > select {
   position: absolute;
@@ -123,9 +118,8 @@ body {
 ========================================= */
 
 .select-box {
-  height: 52px;
-
   width: 100%;
+  height: 52px;
 
   background: #fff;
 
@@ -136,7 +130,6 @@ body {
   padding: 0 16px;
 
   display: flex;
-
   align-items: center;
 
   cursor: pointer;
@@ -146,21 +139,15 @@ body {
     box-shadow 0.2s ease;
 }
 
-/* Hover */
-
 .select-box:hover {
   border-color: #999;
 }
-
-/* Open */
 
 .custom-select.open .select-box {
   border-color: #4d8df7;
 
   box-shadow: 0 0 0 3px rgba(77, 141, 247, 0.12);
 }
-
-/* Selected */
 
 .custom-select.has-value .select-box {
   border-color: hsl(17, 87%, 63%);
@@ -172,6 +159,8 @@ body {
 
 .selected-text {
   flex: 1;
+
+  min-width: 0;
 
   overflow: hidden;
 
@@ -189,6 +178,8 @@ body {
 ========================================= */
 
 .arrow {
+  flex-shrink: 0;
+
   width: 9px;
   height: 9px;
 
@@ -216,7 +207,6 @@ body {
   z-index: 1000;
 
   top: 60px;
-
   left: 0;
 
   width: 100%;
@@ -232,7 +222,6 @@ body {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 
   opacity: 0;
-
   visibility: hidden;
 
   transform: translateY(-5px);
@@ -307,7 +296,6 @@ body {
   border-radius: 8px;
 
   display: flex;
-
   align-items: center;
 
   cursor: pointer;
@@ -342,7 +330,6 @@ body {
   margin-left: auto;
 
   display: flex;
-
   align-items: center;
   justify-content: center;
 
@@ -381,6 +368,8 @@ body {
 
 .input-group {
   position: relative;
+
+  min-width: 0;
 }
 
 .input-group input {
@@ -422,6 +411,7 @@ body {
 ========================================= */
 
 #calculate {
+  width: 100%;
   height: 52px;
 
   border: none;
@@ -479,6 +469,8 @@ body {
   font-size: 16px;
 
   color: #555;
+
+  line-height: 1.5;
 }
 
 .result span {
@@ -488,15 +480,113 @@ body {
 }
 
 /* =========================================
-   RESPONSIVE
+   LARGE TABLETS
 ========================================= */
 
-@media (max-width: 850px) {
-  .wrapper {
-    grid-template-columns: 1fr;
+@media (max-width: 1000px) {
+  .container {
+    width: 94%;
   }
 
+  .wrapper {
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 768px) {
   .container {
     width: 90%;
+
+    margin: 40px auto;
+  }
+
+  .heading {
+    margin-bottom: 30px;
+  }
+
+  .wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+  }
+
+  .result {
+    margin-top: 25px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+  .container {
+    width: 92%;
+
+    margin: 30px auto;
+  }
+
+  .heading {
+    font-size: 25px;
+
+    margin-bottom: 28px;
+  }
+
+  .wrapper {
+    grid-template-columns: 1fr;
+
+    gap: 22px;
+  }
+
+  .select-box,
+  .input-group input,
+  #calculate {
+    height: 50px;
+  }
+
+  .select-menu {
+    top: 57px;
+  }
+
+  .result {
+    padding: 20px;
+
+    gap: 10px;
+  }
+
+  .result p {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .container {
+    width: 94%;
+  }
+
+  .heading {
+    font-size: 22px;
+  }
+
+  .select-box,
+  .input-group input {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .selected-text {
+    font-size: 14px;
+  }
+
+  .result {
+    padding: 16px;
   }
 }
