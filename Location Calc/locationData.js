@@ -12,7 +12,7 @@ export const subcities = [
   {
     name: "Arada",
     woredas: [1, 2, 4, 5, 6, 7, 8, 9],
-    startGrades: [3, 4, 4, 4, 4, 5, 5, 5, 3],
+    startGrades: [3, 4, 4, 4, 5, 5, 5, 3],
   },
   {
     name: "Bole",
