@@ -16,12 +16,19 @@ const specialEl = document.querySelector("#special");
 const inputs = document.querySelector("input");
 const dropEl = document.querySelector("#drop");
 const valuePerSquareMeterEl = document.querySelector("#valuePerSquareMeter");
-const calculateBtn = document.querySelector("#calculate");
+const resetBtn = document.querySelector("#reset");
 
 // --------------------------------------------------
 // SUBCITY DROPDOWN
 // --------------------------------------------------
-
+const defaultParam = {
+  subcity: "Addis Ketema",
+  woreda: 1,
+  specialRoad: "",
+  distance: 0,
+  area: 0,
+  drop: 0,
+};
 const customSelects = document.querySelectorAll(".custom-select");
 
 customSelects.forEach((customSelect) => {
@@ -320,7 +327,7 @@ function plotGradeIndex(distance) {
     return 1;
   }
 
-  if (distance <= 500) {
+  if (distance <= 600) {
     return 2;
   }
 
@@ -714,4 +721,70 @@ document.addEventListener("click", (e) => {
   if (e.target.matches("input")) {
     e.target.select();
   }
+});
+
+resetBtn.addEventListener("click", () => {
+  const { subcity, woreda, specialRoad, distance, area, drop } = defaultParam;
+
+  const matchedSubcity =
+    subcitiesArr.find(
+      (item) =>
+        subcity &&
+        item.name.trim().toLowerCase() === String(subcity).trim().toLowerCase(),
+    )?.name ??
+    subcitiesArr[0]?.name ??
+    "";
+
+  subcityEl.value = matchedSubcity;
+  woredaEl.innerHTML = renderWoreda(matchedSubcity);
+
+  const woredaOption = Array.from(woredaEl.options).find(
+    (opt) =>
+      opt.value.trim().toLowerCase() === String(woreda).trim().toLowerCase(),
+  );
+  if (woredaOption) {
+    woredaEl.value = woredaOption.value;
+  }
+
+  const specialOption = Array.from(specialEl.options).find(
+    (opt) =>
+      specialRoad &&
+      opt.value.trim().toLowerCase() ===
+        String(specialRoad).trim().toLowerCase(),
+  );
+  specialEl.value = specialOption ? specialOption.value : "";
+
+  distanceEl.value = distance;
+  areaEl.value = area;
+  dropEl.value = drop;
+
+  // Refresh custom dropdown labels/highlights if present
+  document.querySelectorAll(".custom-select").forEach((customSelect) => {
+    const nativeSelect = document.getElementById(customSelect.dataset.select);
+    const selectedText = customSelect.querySelector(".selected-text");
+    if (!nativeSelect || !selectedText) return;
+
+    const currentOpt = nativeSelect.options[nativeSelect.selectedIndex];
+    if (currentOpt && currentOpt.value) {
+      selectedText.textContent = currentOpt.textContent.trim();
+      customSelect.classList.add("has-value");
+    } else {
+      selectedText.textContent =
+        customSelect.dataset.select === "subcity"
+          ? "Select Subcity"
+          : customSelect.dataset.select === "woreda"
+            ? "Select Woreda"
+            : "Select Special Road";
+      customSelect.classList.remove("has-value");
+    }
+
+    customSelect.querySelectorAll(".custom-option").forEach((optEl) => {
+      optEl.classList.toggle(
+        "selected",
+        nativeSelect.value !== "" && optEl.dataset.value === nativeSelect.value,
+      );
+    });
+  });
+
+  locationValue();
 });
