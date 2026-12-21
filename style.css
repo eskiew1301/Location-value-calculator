@@ -15,7 +15,7 @@ body {
 
   background: #fafafa;
 
-  color: #444;
+  color: #333854;
   width: 800px;
   min-height: 500px;
 }
@@ -39,7 +39,7 @@ body {
 
   font-weight: 600;
 
-  color: #333;
+  color: #1e2251; /* Awash Navy Blue */
 }
 
 /* =========================================
@@ -73,12 +73,12 @@ body {
 ========================================= */
 
 /*
- * IMPORTANT:
+- IMPORTANT:
  *
- * We don't delete the original select.
- * We only hide it visually.
+- We don't delete the original select.
+- We only hide it visually.
  *
- * newLocation.js can still access it.
+- newLocation.js can still access it.
  */
 
 .custom-select > select {
@@ -109,7 +109,7 @@ body {
 
   background: #fafafa;
 
-  color: #777;
+  color: #555c82; /* Navy-tinted muted label */
 
   font-size: 11px;
 
@@ -129,7 +129,7 @@ body {
 
   background: #fff;
 
-  border: 1.5px solid #c5c5c5;
+  border: 1.5px solid #d4d6e2;
 
   border-radius: 15px;
 
@@ -149,21 +149,21 @@ body {
 /* Hover */
 
 .select-box:hover {
-  border-color: #999;
+  border-color: #1e2251; /* Awash Navy Blue */
 }
 
 /* Open */
 
 .custom-select.open .select-box {
-  border-color: #4d8df7;
+  border-color: #1e2251; /* Awash Navy Blue */
 
-  box-shadow: 0 0 0 3px rgba(77, 141, 247, 0.12);
+  box-shadow: 0 0 0 3px rgba(30, 34, 81, 0.12);
 }
 
 /* Selected */
 
 .custom-select.has-value .select-box {
-  border-color: hsl(17, 87%, 63%);
+  border-color: #ed8b24; /* Awash Brand Orange */
 }
 
 /* =========================================
@@ -181,7 +181,7 @@ body {
 
   font-size: 15px;
 
-  color: #555;
+  color: #1e2251; /* Navy text */
 }
 
 /* =========================================
@@ -192,8 +192,8 @@ body {
   width: 9px;
   height: 9px;
 
-  border-left: 1.8px solid #777;
-  border-top: 1.8px solid #777;
+  border-left: 1.8px solid #1e2251; /* Navy arrow */
+  border-top: 1.8px solid #1e2251;
 
   transform: rotate(225deg);
 
@@ -223,13 +223,13 @@ body {
 
   background: white;
 
-  border: 1px solid #e1e1e1;
+  border: 1px solid #d4d6e2;
 
   border-radius: 17px;
 
   padding: 8px;
 
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 25px rgba(30, 34, 81, 0.08);
 
   opacity: 0;
 
@@ -264,7 +264,7 @@ body {
 
   height: 38px;
 
-  border: 1px solid #ddd;
+  border: 1px solid #d4d6e2;
 
   border-radius: 9px;
 
@@ -274,11 +274,11 @@ body {
 
   font-size: 14px;
 
-  background: #fafafa;
+  background: #fbfbfe;
 }
 
 .select-search:focus {
-  border-color: #7aa7f8;
+  border-color: #1e2251;
 
   background: white;
 }
@@ -314,19 +314,21 @@ body {
 
   font-size: 15px;
 
-  color: #444;
+  color: #1e2251;
 
   transition: background 0.15s ease;
 }
 
 .custom-option:hover {
-  background: #f0f4ff;
+  background: #edecfa; /* Awash portal light badge purple/blue tint */
 }
 
 .custom-option.selected {
-  background: #eef2ff;
+  background: #e8ebfa;
 
-  color: #3c68c4;
+  color: #1e2251;
+
+  font-weight: 500;
 }
 
 /* =========================================
@@ -348,9 +350,9 @@ body {
 
   border-radius: 50%;
 
-  color: #e94f08;
+  color: #ed8b24; /* Awash Orange */
 
-  background: #e8f8f5;
+  background: #fef4eb;
 
   font-size: 13px;
 
@@ -370,7 +372,7 @@ body {
 }
 
 .options::-webkit-scrollbar-thumb {
-  background: #aaa;
+  background: #c2c5d6;
 
   border-radius: 10px;
 }
@@ -400,7 +402,7 @@ body {
 
   font-size: 15px;
 
-  color: #444;
+  color: #1e2251;
 
   transition:
     border-color 0.2s ease,
@@ -408,13 +410,13 @@ body {
 }
 
 .input-group input:focus {
-  border-color: #4d8df7;
+  border-color: #1e2251;
 
-  box-shadow: 0 0 0 3px rgba(77, 141, 247, 0.12);
+  box-shadow: 0 0 0 3px rgba(30, 34, 81, 0.12);
 }
 
 .input-group input::placeholder {
-  color: #888;
+  color: #8c90aa;
 }
 
 /* =========================================
@@ -428,7 +430,7 @@ body {
 
   border-radius: 15px;
 
-  background: #2969e8;
+  background: #1e2251; /* Awash Deep Navy Blue */
 
   color: white;
 
@@ -438,13 +440,15 @@ body {
 
   cursor: pointer;
 
+  border-bottom: 3px solid #ed8b24; /* Awash Orange accent bottom border matching the sign-in button */
+
   transition:
     transform 0.15s ease,
     background 0.15s ease;
 }
 
 #calculate:hover {
-  background: #1e58ca;
+  background: #141738; /* Slightly darker navy */
 
   transform: translateY(-1px);
 }
@@ -472,19 +476,21 @@ body {
 
   border-radius: 17px;
 
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #ed8b24; /* Brand accent left border */
+
+  box-shadow: 0 5px 20px rgba(30, 34, 81, 0.05);
 }
 
 .result p {
   font-size: 16px;
 
-  color: #555;
+  color: #4a4f73;
 }
 
 .result span {
   font-weight: 600;
 
-  color: #222;
+  color: #1e2251;
 }
 
 /* =========================================
@@ -500,5 +506,29 @@ body {
     width: 90%;
   }
 }
+
 #reset {
+  height: 52px;
+
+  border: 1.5px solid #1e2251;
+
+  border-radius: 15px;
+
+  background: transparent;
+
+  color: #1e2251;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+#reset:hover {
+  background: #edecfa; /* Subtle light portal badge tint */
 }
