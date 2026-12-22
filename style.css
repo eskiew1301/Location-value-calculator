@@ -423,7 +423,7 @@ body {
    CALCULATE BUTTON
 ========================================= */
 
-#calculate {
+#reset {
   height: 52px;
 
   border: none;
@@ -447,13 +447,13 @@ body {
     background 0.15s ease;
 }
 
-#calculate:hover {
+#reset:hover {
   background: #141738; /* Slightly darker navy */
 
   transform: translateY(-1px);
 }
 
-#calculate:active {
+#reset:active {
   transform: translateY(0);
 }
 
@@ -507,7 +507,7 @@ body {
   }
 }
 
-#reset {
+/* #reset {
   height: 52px;
 
   border: 1.5px solid #1e2251;
@@ -527,8 +527,4 @@ body {
   transition:
     background 0.15s ease,
     color 0.15s ease;
-}
-
-#reset:hover {
-  background: #edecfa; /* Subtle light portal badge tint */
-}
+} */

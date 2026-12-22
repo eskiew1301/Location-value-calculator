@@ -666,7 +666,7 @@ subcityEl.addEventListener("change", (event) => {
 // CALCULATE BUTTON
 // --------------------------------------------------
 
-calculateBtn.addEventListener("click", locationValue);
+// calculateBtn.addEventListener("click", locationValue);
 
 // --------------------------------------------------
 // SPECIAL ROAD DROPDOWN

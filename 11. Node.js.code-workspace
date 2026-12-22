@@ -1,0 +1,13 @@
+{
+  "folders": [
+	{
+		"path": "../../../Downloads/learn-fullstack-development-main/learn-fullstack-development-main/11. Node.js"
+	},
+	{
+		"path": "."
+	}
+],
+  "settings": {
+    "liveServer.settings.multiRootWorkspaceName": "Location-value-calculator"
+  }
+}
